@@ -79,6 +79,24 @@ nav {
 .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
 .hamburger span { display: block; width: 24px; height: 2px; background: var(--dark); border-radius: 2px; }
 
+.skip-link {
+  position: absolute;
+  top: -40px;          
+  left: 0;
+  background: #2a2420; 
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 1000;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 10px;           
+}
+
 .hero-bg {
   height: 100vh;
   background-size: cover;
@@ -398,47 +416,96 @@ nav {
 .contact-form-wrap h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
 .contact-form-wrap > p { font-size: 13px; margin-bottom: 1.8rem; }
 
-.testimonials-wrap { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; text-align: center; }
-.testimonials-grid {
+.testimonials-wrap {
+  padding: 5rem 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  overflow: hidden;
   position: relative;
-  max-width: 700px;
-  margin: 2.5rem auto 0;
-  min-height: 180px;
 }
+
+.testimonial-slider {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 1.5rem; 
+}
+
 .testimonial {
-  opacity: 0;
-  position: absolute;
-  width: 100%;
-  left: 0; top: 0;
-  transition: opacity 0.6s ease;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2rem 2.5rem;
+  box-sizing: border-box;
+  flex: 0 0 auto; 
+  transition: border-color var(--transition), transform 0.3s ease;
 }
-.testimonial.active { opacity: 1; position: relative; }
-.testimonial:hover { border-color: var(--gold); }
-.stars { color: var(--gold); font-size: 16px; letter-spacing: 3px; margin-bottom: 1rem; }
+
+.testimonial:hover {
+  border-color: var(--gold);
+  transform: scale(1.03);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
 .testimonial-text {
-  font-family: var(--font-heading); font-style: italic;
-  font-size: 1.15rem; color: var(--dark); line-height: 1.7; margin-bottom: 1.2rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--dark);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
 }
-.testimonial-author { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+.testimonial-author {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Dots */
 .testimonial-dots {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
 }
+
 .testimonial-dots .dot {
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--border);
   cursor: pointer;
   transition: background var(--transition), transform var(--transition);
 }
-.testimonial-dots .dot.active { background: var(--gold); transform: scale(1.3); }
 
+.testimonial-dots .dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+
+@media (max-width: 1024px) {
+  .testimonial-slider {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonial-slider {
+    gap: 0.5rem;
+  }
+  .testimonial {
+    padding: 1.5rem 1.5rem;
+  }
+}
 .cta-banner {
   background: var(--dark); color: #fff;
   text-align: center; padding: 5rem 2rem;

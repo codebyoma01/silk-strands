@@ -7,6 +7,132 @@
 
 <link rel="stylesheet" href="css/style.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+.announcement-bar {
+  background: var(--gold);
+  color: #fff;
+  text-align: center;
+  padding: 9px 1rem;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+.split-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(100vh - 40px); 
+  min-height: 480px;
+  position: relative;
+}
+
+.split-panel {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.panel-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s ease;
+}
+.split-panel:hover .panel-bg { transform: scale(1.05); }
+
+
+.panel-left  .panel-bg { background-color: #3d2e24; background-image: linear-gradient(160deg, #4a3830 0%, #1e1410 100%); }
+.panel-right .panel-bg { background-color: #272727; background-image: linear-gradient(160deg, #383838 0%, #111 100%); }
+
+.panel-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.04) 55%);
+}
+
+.split-hero::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.14);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.panel-btn {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(253,250,247,0.92);
+  color: var(--dark);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.2s;
+  z-index: 3;
+}
+.panel-btn em {
+  font-style: italic;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dark);
+}
+.panel-btn:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  padding: 14px 0;
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+  display: flex;
+  animation: marquee-scroll 24s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+.marquee-item {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--dark);
+  padding: 0 2.5rem;
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.marquee-item::after {
+  content: '✦';
+  font-size: 7px;
+  color: var(--gold);
+  font-style: normal;
+}
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .split-hero { height: 80vw; min-height: 300px; }
+  .panel-btn  { padding: 10px 20px; font-size: 11px; bottom: 1.2rem; }
+}
+</style>
 </head>
 
 <body data-page="home">
@@ -27,44 +153,50 @@
   <a href="booking.html" class="nav-book">Book Now</a>
 
   <div class="hamburger" id="hamburger">
-    <span></span>
-    <span></span>
-    <span></span>
+    <span></span><span></span><span></span>
   </div>
 </nav>
 
+<div class="announcement-bar">
+  Please note that bookings require at least 48 hours notice.
+</div>
 
+<div class="split-hero">
 
-<section class="hero-bg reveal hero-home">
-
-  <div class="hero-overlay">
-
-    <p class="section-label">Luxury Wigs</p>
-
-    <h1 class="section-title">
-      Experience <em>custom</em><br>
-      wig perfection.
-    </h1>
-
-    <p>
-      From handcrafted wigs to expert maintenance,
-      Silk & Strands brings your vision to life with
-      precision and luxury.
-    </p>
-
-    <a href="booking.html" class="btn">Book Your Visit</a>
-
+  <div class="split-panel panel-left">
+    <div class="panel-bg" style="background-image: url('assets/images/hero-curly.jpg');"></div>
+    <div class="panel-overlay"></div>
+    <a href="services.html" class="panel-btn">BOOK <em>Custom Wig</em></a>
   </div>
 
-</section>
+  <div class="split-panel panel-right">
+    <div class="panel-bg" style="background-image: url('assets/images/hero-straight.jpg');"></div>
+    <div class="panel-overlay"></div>
+    <a href="services.html" class="panel-btn">BOOK <em>Maintenance</em></a>
+  </div>
 
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">The Premier Wig Studio in Abuja</span>
+    <span class="marquee-item">Custom Wigs Made to Order</span>
+    <span class="marquee-item">Expert Lace &amp; Ventilation</span>
+    <span class="marquee-item">Professional Coloring</span>
+    <span class="marquee-item">Wig Maintenance &amp; Restoration</span>
+    <span class="marquee-item">The Premier Wig Studio in Abuja</span>
+    <span class="marquee-item">Custom Wigs Made to Order</span>
+    <span class="marquee-item">Expert Lace &amp; Ventilation</span>
+    <span class="marquee-item">Professional Coloring</span>
+    <span class="marquee-item">Wig Maintenance &amp; Restoration</span>
+  </div>
+</div>
 
 <section class="services-preview reveal">
   <p class="section-label">Our Services</p>
   <h2 class="section-title">What We Offer</h2>
 
   <div class="booking-features">
-
     <div class="booking-feature">
       <span class="bf-icon">✦</span>
       <div class="bf-text">
@@ -72,7 +204,6 @@
         <p>Create your dream wig tailored perfectly to your style.</p>
       </div>
     </div>
-
     <div class="booking-feature">
       <span class="bf-icon">✦</span>
       <div class="bf-text">
@@ -80,7 +211,6 @@
         <p>Restore your wig's structure and extend its life with expert repair.</p>
       </div>
     </div>
-
     <div class="booking-feature">
       <span class="bf-icon">✦</span>
       <div class="bf-text">
@@ -88,7 +218,6 @@
         <p>Professional coloring to match your unique style and personality.</p>
       </div>
     </div>
-
     <div class="booking-feature">
       <span class="bf-icon">✦</span>
       <div class="bf-text">
@@ -96,7 +225,6 @@
         <p>Keep your wigs flawless and long-lasting with personalized care routines.</p>
       </div>
     </div>
-
   </div>
 
   <a href="services.html" class="btn-outline" style="margin-top:2rem">See All Services</a>
@@ -108,27 +236,22 @@
   <h2 class="section-title">Our Work</h2>
 
   <div class="gallery-grid">
-
     <div class="gallery-item">
       <img src="assets/images/wig1.jpg" alt="Wig 1">
       <h4>Custom Wig 1</h4>
     </div>
-
     <div class="gallery-item">
       <img src="assets/images/wig2.jpg" alt="Wig 2">
       <h4>Custom Wig 2</h4>
     </div>
-
     <div class="gallery-item">
       <img src="assets/images/wig3.jpg" alt="Wig 3">
       <h4>Custom Wig 3</h4>
     </div>
-
     <div class="gallery-item">
       <img src="assets/images/wig4.jpg" alt="Wig 4">
       <h4>Custom Wig 4</h4>
     </div>
-
   </div>
 </section>
 
@@ -138,47 +261,31 @@
   <h2 class="section-title">Hear from <em>our clients</em></h2>
 
   <div class="testimonials-grid" id="testimonialSlider">
-
     <div class="testimonial active">
       <div class="stars">★★★★★</div>
-      <p class="testimonial-text">
-        Absolutely love my custom wig! Silk & Strands exceeded my expectations.
-      </p>
+      <p class="testimonial-text">Absolutely love my custom wig! Silk & Strands exceeded my expectations.</p>
       <p class="testimonial-author">– Ada, Abuja</p>
     </div>
-
     <div class="testimonial">
       <div class="stars">★★★★★</div>
-      <p class="testimonial-text">
-        Professional and attentive. The colorist service was perfect.
-      </p>
+      <p class="testimonial-text">Professional and attentive. The colorist service was perfect.</p>
       <p class="testimonial-author">– Chinedu, Lagos</p>
     </div>
-
     <div class="testimonial">
       <div class="stars">★★★★★</div>
-      <p class="testimonial-text">
-        I feel confident and beautiful thanks to their custom wig service.
-      </p>
+      <p class="testimonial-text">I feel confident and beautiful thanks to their custom wig service.</p>
       <p class="testimonial-author">– Ifeoma, Abuja</p>
     </div>
-
     <div class="testimonial">
       <div class="stars">★★★★★</div>
-      <p class="testimonial-text">
-        The lace installation was flawless. I’ve never felt more confident.
-      </p>
+      <p class="testimonial-text">The lace installation was flawless. I've never felt more confident.</p>
       <p class="testimonial-author">– Zainab, Kaduna</p>
     </div>
-
     <div class="testimonial">
       <div class="stars">★★★★★</div>
-      <p class="testimonial-text">
-        Exceptional service and beautiful wigs. Highly recommended!
-      </p>
+      <p class="testimonial-text">Exceptional service and beautiful wigs. Highly recommended!</p>
       <p class="testimonial-author">– Blessing, Port Harcourt</p>
     </div>
-
   </div>
 </section>
 
@@ -191,17 +298,14 @@
 
 <footer>
   <div class="footer-top">
-
     <div>
       <div class="footer-brand">
         <img src="assets/images/logo.png" class="footer-logo" alt="Silk & Strands Logo">
       </div>
-
       <p class="footer-tagline">
-        Luxury wig services in Abuja  custom creation,
+        Luxury wig services in Abuja — custom creation,
         ventilation, coloring, and maintenance.
       </p>
-
       <a href="booking.html" class="btn" style="margin-top:1rem">Book Now</a>
     </div>
 
@@ -229,7 +333,6 @@
       <a href="https://wa.me/2347053912949" target="_blank">💬 WhatsApp</a>
       <a href="https://www.instagram.com/_silk_and_strands/" target="_blank">📷 Instagram</a>
     </div>
-
   </div>
 
   <div class="footer-bottom">
@@ -239,7 +342,6 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-
 <script src="js/script.js"></script>
 </body>
 </html>

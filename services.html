@@ -4,8 +4,73 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Services | Silk & Strands</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico"/>
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48x48.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png"/>
 <link rel="stylesheet" href="css/style.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+.faq-section {
+  padding: clamp(3.5rem, 8vw, 6rem) 2.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+.faq-list {
+  margin-top: 2.5rem;
+  text-align: left;
+  border-top: 1px solid var(--border);
+}
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: none;
+  border: none;
+  padding: 1.4rem 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--dark);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.faq-question:hover { color: var(--gold-dark); }
+.faq-icon {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--gold);
+  transition: transform var(--transition);
+  font-family: var(--font-body);
+}
+.faq-question[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.faq-answer p {
+  padding: 0 0.2rem 1.4rem;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .faq-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .faq-question { font-size: 1.05rem; }
+}
+</style>
 </head>
 <body data-page="services">
 
@@ -16,6 +81,7 @@
   <ul class="nav-links" id="navLinks">
     <li><a href="index.html" data-page="home">Home</a></li>
     <li><a href="services.html" data-page="services">Services</a></li>
+    <li><a href="shop.html" data-page="shop">Shop</a></li>
     <li><a href="gallery.html" data-page="gallery">Gallery</a></li>
     <li><a href="booking.html" data-page="booking">Book</a></li>
     <li><a href="contact.html" data-page="contact">Contact</a></li>
@@ -39,7 +105,7 @@
   <p class="section-label">What We Offer</p>
   <h2 class="section-title">Our <em>Services</em></h2>
 
-  <div class="services-grid">
+  <div class="services-grid" data-stagger>
 
     <div class="service-card">
       <div class="service-img-wrap">
@@ -50,7 +116,7 @@
       <div class="service-body">
         <span class="bf-icon">✦</span>
         <h4>Custom Wigmaker</h4>
-        <p>Create your dream wig tailored perfectly to your head shape and style preferences — fully handcrafted from scratch.</p>
+        <p>Create your dream wig tailored perfectly to your head shape and style preferences fully handcrafted from scratch.</p>
       </div>
     </div>
 
@@ -76,7 +142,7 @@
       <div class="service-body">
         <span class="bf-icon">✦</span>
         <h4>Wig Revamping</h4>
-        <p>Breathe new life into an old wig  restyling, deep conditioning, and restructuring for a brand new look.</p>
+        <p>Breathe new life into an old wig restyling, deep conditioning, and restructuring for a brand new look.</p>
       </div>
     </div>
 
@@ -89,7 +155,7 @@
       <div class="service-body">
         <span class="bf-icon">✦</span>
         <h4>Coloring Services</h4>
-        <p>From subtle highlights to bold transformations  expert coloring to match your unique personality and style.</p>
+        <p>From subtle highlights to bold transformations expert coloring to match your unique personality and style.</p>
       </div>
     </div>
 
@@ -135,6 +201,53 @@
   </div>
 </section>
 
+<section class="faq-section reveal" data-animate="fade-left">
+  <p class="section-label">Good to Know</p>
+  <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+
+  <div class="faq-list" data-stagger>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How far in advance should I book?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We ask for at least 48 hours notice so we can prepare the right tools, colors, or hair for your appointment. Custom wigmaker bookings may need more lead time depending on the design.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Can I bring my own hair for a custom wig?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. If you already have bundles, a frontal, or closure you'd like used, bring them along to your consultation and we'll work with what you have.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        How long does a wig revamp take?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Most revamps are completed within the same visit. More involved restructuring or re-ventilation work may take longer we'll confirm timing during your consultation.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        Do you offer maintenance plans?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, many clients book regular maintenance visits to keep their wigs looking fresh. Ask us about setting up a routine that fits how often you wear yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cta-banner reveal">
   <h2>Book your <em>appointment</em> today!</h2>
   <a href="booking.html" class="btn">Book Now</a>
@@ -147,14 +260,15 @@
       <div class="footer-brand">
         <img src="assets/images/logo.png" class="footer-logo" alt="Silk & Strands Logo">
       </div>
-      <p class="footer-tagline">Luxury wig services in Abuja  custom creation, ventilation, coloring, and maintenance.</p>
-      <a href="booking.html" class="btn" style="margin-top:1rem">Book Now</a>
+      <p class="footer-tagline">Luxury wig services in Abuja custom creation, ventilation, coloring, and maintenance.</p>
+      <a href="booking.html" class="btn" style="margin-top:1.3rem">Book Now</a>
     </div>
 
     <div class="footer-col">
       <h4>Navigate</h4>
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
       <a href="gallery.html">Gallery</a>
       <a href="booking.html">Book Appointment</a>
       <a href="contact.html">Contact</a>
@@ -172,13 +286,15 @@
 
     <div class="footer-col">
       <h4>Contact</h4>
-      <p>📍 Abuja, Nigeria</p>
-      <a href="tel:+2347053912949">📞 +234 705 391 2949</a>
-      <a href="https://wa.me/2347053912949" target="_blank">💬 WhatsApp</a>
-      <a href="https://www.instagram.com/_silk_and_strands/" target="_blank">📷 Instagram</a>
+      <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Abuja, Nigeria</p>
+      <a href="tel:+2347053912949"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +234 705 391 2949</a>
+      <a href="https://wa.me/2347053912949" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+      <a href="https://www.instagram.com/_silk_and_strands/" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg> Instagram</a>
     </div>
 
   </div>
+
+  <hr class="footer-divider">
 
   <div class="footer-bottom">
     <span>© 2026 Silk & Strands. All rights reserved.</span>
@@ -188,6 +304,27 @@
 
 <div class="toast" id="toast"></div>
 <script src="js/script.js"></script>
+<script>
+(function faqAccordion() {
+  const questions = document.querySelectorAll('.faq-question');
+  questions.forEach(btn => {
+    const answer = btn.nextElementSibling;
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      questions.forEach(other => {
+        other.setAttribute('aria-expanded', 'false');
+        other.nextElementSibling.style.maxHeight = null;
+      });
+
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
